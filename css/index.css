@@ -1,0 +1,153 @@
+
+    body {
+        margin: 0;
+        background: #0b1d39;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: center;
+        min-height: 100vh;
+        overflow-x: hidden;
+    }
+
+    /* TEXTO RESPONSIVE */
+    .typewriter {
+        font-family: 'Great Vibes', cursive;
+        font-size: clamp(32px, 6vw, 60px);
+        color: #ff66b3;
+        margin-top: 40px;
+        overflow: hidden;
+        white-space: nowrap;
+        border-right: 3px solid #ff66b3;
+        width: 0;
+        animation: typing 4s steps(30) forwards, blink 0.7s infinite;
+        text-align: center;
+    }
+
+    @keyframes typing {
+        from { width: 0; }
+        to { width: 350px; }
+    }
+
+    @keyframes blink {
+        50% { border-color: transparent; }
+    }
+
+    /* CONTENEDOR RESPONSIVE */
+    #scene {
+        position: relative;
+        width: 100%;
+        max-width: 800px;
+        height: auto;
+        aspect-ratio: 4/3;
+        margin-top: 20px;
+    }
+
+    /* BASE */
+    #base {
+        position: absolute;
+        width: 30%;
+        left: 50%;
+        bottom: 30%;
+        transform: translateX(-50%) scale(0.05);
+        opacity: 0;
+        transition: transform 1.2s cubic-bezier(.2,.9,.25,1), opacity 0.8s ease;
+        z-index: 2;
+    }
+
+    /* FLORES */
+    #ramo {
+        position: absolute;
+        width: 60%;
+        left: 50%;
+        bottom: 45%;
+        transform: translateX(-50%) scale(0.01);
+        opacity: 0;
+        transition: transform 1.6s cubic-bezier(.2,.9,.25,1), opacity 0.8s ease;
+        z-index: 1;
+    }
+
+    /* Animación de viento */
+    @keyframes sway {
+        0% { transform: translateX(-50%) scale(1) rotate(-2deg); }
+        50% { transform: translateX(-50%) scale(1) rotate(2deg); }
+        100% { transform: translateX(-50%) scale(1) rotate(-2deg); }
+    }
+
+    /* ESTRELLAS */
+    .stars {
+        position: fixed;
+        width: 100%;
+        height: 100%;
+        top: 0; left: 0;
+        pointer-events: none;
+        overflow: hidden;
+        z-index: 0;
+    }
+
+    .star {
+        position: absolute;
+        width: 3px;
+        height: 3px;
+        background: white;
+        border-radius: 50%;
+        opacity: 0;
+        animation: twinkle 2.5s infinite ease-in-out;
+    }
+
+    @keyframes twinkle {
+        0% { opacity: 0; transform: scale(0.5); }
+        50% { opacity: 1; transform: scale(1.2); }
+        100% { opacity: 0; transform: scale(0.5); }
+    }
+
+    /* ICONO DE AUDIO - RESPONSIVE */
+    #audioPrompt {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        background: rgba(0,0,0,0.75);
+        color: white;
+        padding: 12px 16px;
+        border-radius: 12px;
+        cursor: pointer;
+        animation: bounce 1.2s infinite;
+        backdrop-filter: blur(5px);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        font-family: "Poppins", sans-serif;
+        z-index: 9999;
+    }
+
+    .music-icon {
+        font-size: 32px;
+        animation: pulse 1s infinite;
+    }
+
+    #audioPrompt p {
+        margin: 0;
+        margin-top: 2px;
+        font-size: 12px;
+    }
+
+    @keyframes pulse {
+        0% { transform: scale(1); opacity: 0.8; }
+        50% { transform: scale(1.2); opacity: 1; }
+        100% { transform: scale(1); opacity: 0.8; }
+    }
+
+    @keyframes bounce {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-8px); }
+    }
+
+    .fadeOut {
+        animation: fadeOutAnim 0.6s forwards ease-out;
+    }
+    
+    @keyframes fadeOutAnim {
+        from { opacity: 1; transform: scale(1); }
+        to { opacity: 0; transform: scale(0.6); }
+    }
+
